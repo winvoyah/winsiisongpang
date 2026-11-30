@@ -14,7 +14,7 @@ Answered from the code and the exam runs on 2026-11-30: v2 (current) in [results
 
 1. **It does not beat simply holding the funds, in either design.** v1 sat mostly in cash. v2 stayed invested, but
    its trailing stops were hit 201 times in 11 years, selling after dips and buying back higher, so it still
-   lagged in every year. Holding only 3 of 6 funds at about 1% risk each also caps how much it can own.
+   had a lower Sharpe than holding in every year. Holding only 3 of 6 funds at about 1% risk each also caps how much it can own.
    *Fix:* do not trade it. Any further redesign must pass the same exam, and every retry raises the chance of a lucky pass.
 2. **Free data can break or be wrong.** Yahoo Finance is unofficial and can change without notice.
    *Fix:* the stale-data brake already stops trading; add a second price source before relying on it.
