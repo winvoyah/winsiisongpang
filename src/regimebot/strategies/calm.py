@@ -1,16 +1,16 @@
-"""CALM -> TREND FOLLOWING WITH A TRAILING STOP
+"""CALM -> STAY INVESTED IN THE TREND (v2)
 
 ENTRY: buy at the next open when ALL are true at today's close:
   - the 50-day average is rising (trend slope above zero),
-  - the price is above its 50-day average,
-  - the price closed at a new 10-day high.
-STOP:  3 x the average daily range below the entry (calm.trail_atr in config.yaml).
-       Each day it moves UP to 3 x daily range below the highest close since entry. It never moves down.
-EXIT:  the stop is hit, OR the trade is 30 trading days old (calm.max_hold_days).
-SIZE:  full size: lose about 1% of the account if the stop is hit, never more than 33% of the account in one fund.
+  - the price is above its 50-day average AND its 200-day average.
+STOP:  a trailing stop calm.trail_atr x the average daily range below the highest close since entry
+       (3 or 4, chosen by the exam). It only moves up.
+EXIT:  the stop is hit, OR the price closes below its 200-day average, OR the fund enters FREE FALL.
+       No time limit.
+SIZE:  lose about 1% of the account if the stop is hit, never more than 33% of the account in one fund.
 """
 
-NAME = "trend following"
+NAME = "trend holding"
 SECTION = "calm"
 
 
@@ -19,7 +19,7 @@ def size_factor(cfg):
 
 
 def wants_entry(row, cfg) -> bool:
-    return row["trend"] > 0 and row["close"] > row["sma50"] and row["close"] > row["prior_high10"]
+    return row["trend"] > 0 and row["close"] > row["sma50"] and row["close"] > row["sma200"]
 
 
 def stop_distance(row, cfg) -> float:
@@ -31,6 +31,6 @@ def new_stop(row, pos, cfg) -> float:
 
 
 def wants_exit(row, pos, cfg) -> str | None:
-    if pos["bars_held"] >= cfg["calm"]["max_hold_days"]:
-        return "held the maximum number of days"
+    if row["close"] < row["sma200"]:
+        return "closed below its 200-day average"
     return None

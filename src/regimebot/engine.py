@@ -6,10 +6,11 @@ trading day, so the exam tests exactly the code that trades.
 Order of one day (all decisions use data up to that day's close; they fill at the NEXT open):
   1. Fill yesterday's orders at today's open (plus slippage and commission).
   2. Stops: if today's low touched a stop, sell at the stop (or at the open if it gapped below).
-  3. Move trailing stops, tighten stops in FREE FALL, count days held.
+  3. Move trailing stops up, count days held.
   4. Value the account at today's close (US funds converted to CAD).
   5. Emergency brake (risk.py). If anything fails: cancel orders, sell everything at the next open, pause.
-  6. Otherwise: exits, then new entries, each passing the brake checks first.
+  6. Otherwise: exits (including selling any fund in FREE FALL), then new entries, strongest
+     trend first, each passing the brake checks first.
 """
 
 from __future__ import annotations
@@ -19,7 +20,6 @@ import math
 from . import risk
 from .data import is_cad
 from .strategies import BY_REGIME
-from .strategies import free_fall as ff_strategy
 
 
 def new_state(cfg: dict) -> dict:
@@ -134,11 +134,6 @@ class Engine:
             strat = BY_REGIME[_regime_key(p["regime"])]
             if hasattr(strat, "new_stop") and _finite(row["atr"]):
                 p["stop"] = strat.new_stop(row, p, cfg)
-            if row["regime"] == "FREE_FALL" and _finite(row["atr"]):
-                old = p["stop"]
-                p["stop"] = ff_strategy.tightened_stop(row, p, cfg)
-                if p["stop"] > old:
-                    self._event(date, "STOP", f"{sym} in FREE FALL: stop raised {old:.2f} -> {p['stop']:.2f}")
         for sym, b in bars.items():
             s["last_close"][sym] = b["Close"]
 
@@ -184,13 +179,19 @@ class Engine:
             if sym not in ind:
                 continue
             strat = BY_REGIME[_regime_key(p["regime"])]
-            reason = strat.wants_exit(ind[sym], p, self.cfg) if hasattr(strat, "wants_exit") else None
+            if ind[sym]["regime"] == "FREE_FALL":
+                reason = "FREE FALL: stepping aside"
+            else:
+                reason = strat.wants_exit(ind[sym], p, self.cfg) if hasattr(strat, "wants_exit") else None
             if reason and not any(o["symbol"] == sym for o in s["pending"]):
                 s["pending"].append({"symbol": sym, "side": "SELL", "reason": reason})
 
     def _entries(self, date, ind, eq, fx, data_age):
         s, cfg = self.state, self.cfg
-        for sym in cfg["watchlist"]:
+        # Strongest trend first, so the best candidates get the limited slots.
+        order_syms = sorted((x for x in cfg["watchlist"] if x in ind),
+                            key=lambda x: -(ind[x]["trend"] if _finite(ind[x]["trend"]) else -1e9))
+        for sym in order_syms:
             if sym in s["positions"] or any(o["symbol"] == sym for o in s["pending"]) or sym not in ind:
                 continue
             row = ind[sym]

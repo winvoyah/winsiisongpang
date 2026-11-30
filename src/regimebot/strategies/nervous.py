@@ -1,17 +1,18 @@
-"""NERVOUS -> HALF SIZE, WIDER STOPS, FEWER ENTRIES
+"""NERVOUS -> HALF SIZE, WIDER STOP, FEWER ENTRIES (v2)
 
-ENTRY: buy at the next open only on a deep dip inside a long-term uptrend, when BOTH are true:
-  - the price is above its 200-day average,
-  - today's close is below the 20-day average minus 2.5 standard deviations (nervous.band_width_sd).
-  (A deeper dip than RANGING needs, so it trades less often.)
-STOP:  4 x the average daily range below the entry (nervous.stop_atr). It does not move.
-EXIT:  the price closes back at or above its 20-day average, OR the stop is hit,
-       OR the trade is 10 trading days old (nervous.max_hold_days).
+ENTRY: buy at the next open only when the price is above BOTH its 50-day and 200-day averages.
+STOP:  a trailing stop one daily range wider than CALM's
+       (calm.trail_atr + nervous.extra_stop_atr). It only moves up.
+EXIT:  the stop is hit, OR the price closes below its 200-day average, OR the fund enters FREE FALL.
 SIZE:  HALF size (nervous.size_factor): lose about 0.5% of the account if the stop is hit.
 """
 
-NAME = "half-size dip buying"
+NAME = "half-size holding"
 SECTION = "nervous"
+
+
+def _mult(cfg):
+    return cfg["calm"]["trail_atr"] + cfg["nervous"]["extra_stop_atr"]
 
 
 def size_factor(cfg):
@@ -19,21 +20,18 @@ def size_factor(cfg):
 
 
 def wants_entry(row, cfg) -> bool:
-    return (row["close"] > row["sma200"]
-            and row["close"] < row["sma20"] - cfg["nervous"]["band_width_sd"] * row["sd20"])
+    return row["close"] > row["sma50"] and row["close"] > row["sma200"]
 
 
 def stop_distance(row, cfg) -> float:
-    return cfg["nervous"]["stop_atr"] * row["atr"]
+    return _mult(cfg) * row["atr"]
 
 
 def new_stop(row, pos, cfg) -> float:
-    return pos["stop"]
+    return max(pos["stop"], pos["high_close"] - _mult(cfg) * row["atr"])
 
 
 def wants_exit(row, pos, cfg) -> str | None:
-    if row["close"] >= row["sma20"]:
-        return "back to the 20-day average"
-    if pos["bars_held"] >= cfg["nervous"]["max_hold_days"]:
-        return "held the maximum number of days"
+    if row["close"] < row["sma200"]:
+        return "closed below its 200-day average"
     return None

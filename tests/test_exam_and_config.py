@@ -9,7 +9,7 @@ def test_exam_runs_and_compares_to_buy_and_hold(cfg, market):
     frames, fx = market
     cfg = dict(cfg)
     cfg["exam"] = {**cfg["exam"], "first_test_year": 2024, "tuning": {"trend_strength": [0.5],
-                                                                        "trail_atr": [3.0], "band_width_sd": [2.0]}}
+                                                                        "trail_atr": [3.0]}}
     res = exam.run_exam(frames, fx, cfg)
     assert res["verdict"] in ("PASS", "FAIL")
     assert res["periods_total"] == 3
@@ -29,13 +29,13 @@ def test_set_value_changes_one_line_and_keeps_comments(tmp_path):
     p = tmp_path / "config.yaml"
     shutil.copy(C.CONFIG_PATH, p)
     before = p.read_text().splitlines()
-    old, new = C.set_value(p, "ranging", "stop_atr", 2.0)
+    old, new = C.set_value(p, "nervous", "extra_stop_atr", 2.0)
     after = p.read_text().splitlines()
     diff = [i for i, (x, y) in enumerate(zip(before, after, strict=True)) if x != y]
     assert len(diff) == 1
-    assert "# tight stop" in after[diff[0]] and "2.0" in after[diff[0]]
-    assert C.load(p)["ranging"]["stop_atr"] == 2.0
-    assert C.load(p)["nervous"]["stop_atr"] == 4.0  # same key in another section untouched
+    assert "# stop is this many" in after[diff[0]] and "2.0" in after[diff[0]]
+    assert C.load(p)["nervous"]["extra_stop_atr"] == 2.0
+    assert C.load(p)["calm"]["trail_atr"] == 3.0  # nothing else touched
 
 
 def test_gate_refuses_without_pass(tmp_path):

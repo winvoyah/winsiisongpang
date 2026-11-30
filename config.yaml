@@ -1,6 +1,6 @@
 # ============================================================
 #  REGIME BOT SETTINGS
-#  Approved by you on 2026-11-30. Everything the bot does is decided by this file.
+#  Approved by you on 2026-11-30. Playbook changed to v2 on 2026-11-30 with your approval (REDESIGN.md). Everything the bot does is decided by this file.
 #  Lines starting with # are explanations. The bot only changes this file when you
 #  approve a night-shift idea ("apply 1"), and it logs every change in CHANGELOG.md.
 # ============================================================
@@ -64,24 +64,21 @@ regimes:
   nervous_vol_jump: 1.4        # ...or volatility up 40%+ versus 10 days ago
   trend_strength: 0.5          # CALM needs trend slope of at least this (tuned by the exam)
 
-# ---------- PLAYBOOK (one strategy per mood, details in strategies/*.md) ----------
-calm:                          # trend following with a trailing stop
-  trail_atr: 3.0               # stop trails 3 x daily range below the highest close (tuned by the exam)
-  max_hold_days: 30
-ranging:                       # buy the bottom edge of the range, sell at the middle
-  band_width_sd: 2.0           # bottom edge = 20-day average minus this many standard deviations (tuned by the exam)
-  stop_atr: 1.5                # tight stop
-  max_hold_days: 7
+# ---------- PLAYBOOK (v2, see REDESIGN.md; exact rules at the top of each strategies/*.py file) ----------
+# Stay invested while markets are calm; use the regimes only to step aside.
+calm:                          # own the fund while it trends up above its 50- and 200-day averages
+  trail_atr: 3.0               # trailing stop 3 x daily range below the highest close (tuned by the exam: 3 or 4)
+ranging:                       # own the fund while it is above its 200-day average
+  uses_calm_stop: true         # same trailing stop as CALM
 nervous:                       # half size, wider stop, fewer entries
   size_factor: 0.5
-  band_width_sd: 2.5
-  stop_atr: 4.0
-  max_hold_days: 10
-free_fall:                     # opens nothing new, only manages exits
-  tighten_stop_atr: 2.0        # stops on open trades move up to 2 x daily range below the close
+  extra_stop_atr: 1.0          # stop is this many daily ranges wider than CALM's
+free_fall:                     # sell that fund at the next open; buy nothing in it
+  action: sell
 
 # ---------- 4. HOW LONG A TRADE IS HELD ----------
-# Set per mood above (max_hold_days). Roughly a few days to about a month.
+# v2 has no time limit: a fund is held until its trailing stop is hit, it closes below
+# its 200-day average, or it enters FREE FALL. Typically weeks to months.
 
 # ---------- 5. WHAT IT NEVER TRADES ----------
 # Anything not on the watchlist. The watchlist has no leveraged or inverse funds,
@@ -99,8 +96,7 @@ exam:
   # Settings the exam is allowed to tune (it picks the best on the 3 training years only):
   tuning:
     trend_strength: [0.3, 0.6]
-    trail_atr: [2.5, 3.5]
-    band_width_sd: [1.5, 2.0]
+    trail_atr: [3.0, 4.0]
 
 # ---------- SCHEDULE (your time, Whitehorse) ----------
 timezone: America/Whitehorse

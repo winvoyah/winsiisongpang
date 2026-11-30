@@ -1,14 +1,13 @@
-"""FREE FALL -> OPEN NOTHING NEW, ONLY MANAGE EXITS
+"""FREE FALL -> STEP ASIDE (v2)
 
-ENTRY: never. No new trades while a fund is in FREE FALL.
-STOP:  every open trade in that fund has its stop moved UP to 2 x the average daily range
-       below today's close (free_fall.tighten_stop_atr), if that is higher than its current stop.
-EXIT:  the (tightened) stop is hit, or the trade's own exit rule fires.
+ENTRY: never. No new trades in a fund that is in FREE FALL.
+EXIT:  any position in that fund is SOLD at the next open.
 SIZE:  not applicable.
 """
 
-NAME = "exits only"
+NAME = "step aside"
 SECTION = "free_fall"
+SELL_ON_ENTRY_TO_REGIME = True
 
 
 def size_factor(cfg):
@@ -21,7 +20,3 @@ def wants_entry(row, cfg) -> bool:
 
 def stop_distance(row, cfg) -> float:
     return float("nan")
-
-
-def tightened_stop(row, pos, cfg) -> float:
-    return max(pos["stop"], row["close"] - cfg["free_fall"]["tighten_stop_atr"] * row["atr"])

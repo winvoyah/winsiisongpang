@@ -103,3 +103,13 @@ def test_stop_gap_fills_at_open(cfg):
     t = e.trades[0]
     assert t["reason"] == "stop hit"
     assert abs(t["exit_price"] - 90 * (1 - cfg["slippage_pct"] / 100)) < 1e-9
+
+
+def test_free_fall_sells_the_fund(cfg):
+    e = Engine(cfg)
+    e.state["positions"]["SPY"] = {"qty": 10, "entry_price": 100, "entry_fx": 1.0, "stop": 50, "high_close": 100,
+                                   "bars_held": 1, "strategy": "x", "regime": "CALM", "entry_date": "2020-01-01"}
+    e.state["cash"] -= 1000
+    e.step(pd.Timestamp("2020-01-02"), {"SPY": bar(100)}, {"SPY": row(100, "FREE_FALL")}, 1.0, fresh(cfg))
+    assert any(o["symbol"] == "SPY" and o["side"] == "SELL" for o in e.state["pending"])
+    assert not any(o["side"] == "BUY" and o["symbol"] == "SPY" for o in e.state["pending"])

@@ -1,14 +1,14 @@
-"""RANGING -> MEAN REVERSION AT THE EDGES OF THE RANGE, TIGHT STOPS
+"""RANGING -> STAY INVESTED ABOVE THE LONG-TERM AVERAGE (v2)
 
-ENTRY: buy at the next open when today's close is below the bottom edge of the range:
-       the 20-day average minus 2 standard deviations (ranging.band_width_sd in config.yaml).
-STOP:  1.5 x the average daily range below the entry (ranging.stop_atr). It does not move.
-EXIT:  the price closes back at or above its 20-day average (the middle of the range),
-       OR the stop is hit, OR the trade is 7 trading days old (ranging.max_hold_days).
-SIZE:  full size: lose about 1% of the account if the stop is hit, never more than 33% of the account in one fund.
+ENTRY: buy at the next open when today's close is above the 200-day average.
+STOP:  the same trailing stop as CALM: calm.trail_atr x the average daily range below the
+       highest close since entry. It only moves up.
+EXIT:  the stop is hit, OR the price closes below its 200-day average, OR the fund enters FREE FALL.
+       No time limit.
+SIZE:  lose about 1% of the account if the stop is hit, never more than 33% of the account in one fund.
 """
 
-NAME = "mean reversion"
+NAME = "range holding"
 SECTION = "ranging"
 
 
@@ -17,20 +17,18 @@ def size_factor(cfg):
 
 
 def wants_entry(row, cfg) -> bool:
-    return row["close"] < row["sma20"] - cfg["ranging"]["band_width_sd"] * row["sd20"]
+    return row["close"] > row["sma200"]
 
 
 def stop_distance(row, cfg) -> float:
-    return cfg["ranging"]["stop_atr"] * row["atr"]
+    return cfg["calm"]["trail_atr"] * row["atr"]
 
 
 def new_stop(row, pos, cfg) -> float:
-    return pos["stop"]
+    return max(pos["stop"], pos["high_close"] - cfg["calm"]["trail_atr"] * row["atr"])
 
 
 def wants_exit(row, pos, cfg) -> str | None:
-    if row["close"] >= row["sma20"]:
-        return "back to the middle of the range"
-    if pos["bars_held"] >= cfg["ranging"]["max_hold_days"]:
-        return "held the maximum number of days"
+    if row["close"] < row["sma200"]:
+        return "closed below its 200-day average"
     return None

@@ -35,7 +35,7 @@ def validate(cfg: dict) -> None:
 
 
 def with_params(cfg: dict, params: dict) -> dict:
-    """Copy of cfg with tuned values set. Keys: trend_strength, trail_atr, band_width_sd."""
+    """Copy of cfg with tuned values set (keys from PARAM_LOCATIONS)."""
     out = copy.deepcopy(cfg)
     for k, v in params.items():
         section, key = PARAM_LOCATIONS[k]
@@ -47,12 +47,10 @@ def with_params(cfg: dict, params: dict) -> dict:
 PARAM_LOCATIONS = {
     "trend_strength": ("regimes", "trend_strength"),
     "trail_atr": ("calm", "trail_atr"),
-    "band_width_sd": ("ranging", "band_width_sd"),
     "free_fall_drop_pct": ("regimes", "free_fall_drop_pct"),
     "nervous_vol_rank": ("regimes", "nervous_vol_rank"),
-    "ranging_stop_atr": ("ranging", "stop_atr"),
-    "nervous_stop_atr": ("nervous", "stop_atr"),
-    "calm_max_hold_days": ("calm", "max_hold_days"),
+    "nervous_extra_stop_atr": ("nervous", "extra_stop_atr"),
+    "confirm_bars": ("regimes", "confirm_bars"),
 }
 
 

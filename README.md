@@ -14,12 +14,13 @@ A small Python bot that reads the market first and trades second. Every day afte
 | File | What it is |
 |---|---|
 | [config.yaml](config.yaml) | Every setting, in plain English. The bot changes it only when you approve an idea. |
-| [strategies/calm.py](src/regimebot/strategies/calm.py) | CALM: trend following with a trailing stop |
-| [strategies/ranging.py](src/regimebot/strategies/ranging.py) | RANGING: buy the bottom of the range, sell at the middle, tight stop |
-| [strategies/nervous.py](src/regimebot/strategies/nervous.py) | NERVOUS: half size, wider stop, fewer entries |
-| [strategies/free_fall.py](src/regimebot/strategies/free_fall.py) | FREE FALL: opens nothing, only tightens stops |
+| [REDESIGN.md](REDESIGN.md) | Why v1 failed and what v2 changed (written before v2 was tested) |
+| [strategies/calm.py](src/regimebot/strategies/calm.py) | CALM: stay invested in the uptrend, trailing stop |
+| [strategies/ranging.py](src/regimebot/strategies/ranging.py) | RANGING: stay invested while above the 200-day average |
+| [strategies/nervous.py](src/regimebot/strategies/nervous.py) | NERVOUS: half size, wider stop, stricter entry |
+| [strategies/free_fall.py](src/regimebot/strategies/free_fall.py) | FREE FALL: sell that fund and step aside |
 | [risk.py](src/regimebot/risk.py) | The emergency brake rules |
-| [results/exam.md](results/exam.md) | The walk-forward exam table against buy-and-hold |
+| [results/exam.md](results/exam.md) | The walk-forward exam table against buy-and-hold (v1's is results/exam_v1.md) |
 | CHANGELOG.md | Every settings change, with date and reason (created on the server) |
 
 Each strategy file starts with its exact entry, exit, stop and size rules in plain English.
@@ -33,7 +34,7 @@ on the server yourself. Telegram cannot switch it back on.
 
 ## The exam
 
-Real daily prices (Yahoo Finance) since 2012. For each year from 2016 to today: tune 3 settings on the
+Real daily prices (Yahoo Finance) since 2012. For each year from 2016 to today: tune 2 settings on the
 3 years before it, then trade that year unseen, with commission and slippage. The bot must beat simply
 holding all 6 funds on BOTH Sharpe and max drawdown in more than half of the years. It runs
 automatically on GitHub every time the code or settings change (Actions tab, "Exam").

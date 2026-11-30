@@ -27,15 +27,14 @@ PROPOSALS = STATE / "proposals.json"
 
 # Small, single-setting nudges the night shift may test. (name, change, why it might help)
 CANDIDATES = [
-    ("ranging_stop_atr", +0.5, "range trades were stopped out and then recovered", "stops"),
-    ("nervous_stop_atr", +1.0, "nervous-market trades were stopped out and then recovered", "stops"),
-    ("ranging_stop_atr", -0.5, "range trades lost too much before their stop", "losses"),
+    ("nervous_extra_stop_atr", +1.0, "nervous-market trades were stopped out and then recovered", "stops"),
+    ("nervous_extra_stop_atr", -0.5, "nervous-market trades lost too much before their stop", "stops"),
     ("free_fall_drop_pct", -2, "FREE FALL was recognised too late", "misread"),
     ("free_fall_drop_pct", +2, "FREE FALL was called on ordinary dips", "misread"),
     ("nervous_vol_rank", -5, "NERVOUS was recognised too late", "misread"),
     ("nervous_vol_rank", +5, "NERVOUS was called too often in quiet markets", "misread"),
-    ("calm_max_hold_days", +10, "trend trades were closed while the trend was still going", "exits"),
-    ("calm_max_hold_days", -10, "trend trades gave back gains by being held too long", "exits"),
+    ("confirm_bars", +1, "regimes flipped back and forth too often", "misread"),
+    ("confirm_bars", -1, "regime changes were recognised too slowly", "misread"),
 ]
 
 
