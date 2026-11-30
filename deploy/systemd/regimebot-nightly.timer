@@ -1,0 +1,9 @@
+[Unit]
+Description=Regime bot: Night shift review at 02:00 Whitehorse time
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 America/Whitehorse
+Persistent=true
+
+[Install]
+WantedBy=timers.target

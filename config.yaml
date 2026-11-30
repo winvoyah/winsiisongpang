@@ -1,0 +1,114 @@
+# ============================================================
+#  REGIME BOT SETTINGS
+#  Approved by you on 2026-11-30. Everything the bot does is decided by this file.
+#  Lines starting with # are explanations. The bot only changes this file when you
+#  approve a night-shift idea ("apply 1"), and it logs every change in CHANGELOG.md.
+# ============================================================
+
+# Paper only. Real money needs 30 days of paper trading AND you typing "go live".
+# There is no code for real-money trading in this bot yet.
+mode: paper
+
+# ---------- 1. MARKET AND TIMEFRAME ----------
+# 6 large, cheap, heavily traded index funds, 3 US and 3 Canadian.
+# Funds, not single stocks: no single-company blowups, long clean free history,
+# and no "survivor bias" in the test.
+watchlist:
+  - SPY      # US: S&P 500
+  - QQQ      # US: Nasdaq 100 (tech heavy)
+  - IWM      # US: small companies
+  - XIU.TO   # Canada: TSX 60
+  - XEG.TO   # Canada: energy
+  - ZEB.TO   # Canada: big banks
+bar_size: daily          # one decision per day, made after the market closes
+fx_symbol: CAD=X         # US dollar to Canadian dollar rate, used to value US funds in CAD
+
+# ---------- 2. BROKER ----------
+# Built-in paper simulator: no broker account, no API keys.
+# Orders fill at the next day's OPENING price, made worse by the slippage below.
+# Stops fill at the stop price, or at the open if the price gapped through it.
+broker: simulator
+commission_per_order: 1.00     # dollars per order (estimate, like a discount broker)
+slippage_pct: 0.10             # % of the trade value lost on every fill (estimate)
+
+# ---------- 3. CAPITAL AND RISK ----------
+starting_capital_cad: 10000    # pretend money
+risk_per_trade_pct: 1.0        # if a trade hits its stop you lose about this % of the account
+max_position_pct: 33           # no single fund can be more than this % of the account
+max_open_positions: 3
+# The bot only buys. No short selling, no margin, no borrowing.
+
+# ---------- EMERGENCY BRAKE (checked before EVERY order) ----------
+brake:
+  max_drawdown_pct: 15         # account down this much from its peak: sell all, switch OFF
+                               # until you restart it by hand. Nothing can override this.
+  max_daily_loss_pct: 3        # down this much in one day: sell all, pause until tomorrow
+  max_data_age_bars: 2         # price data older than this: sell all, pause until fresh data
+# Also checked before every order: no more than max_open_positions, and every order has a stop.
+# Any failure cancels orders, closes positions, pauses the bot and sends you a Telegram message.
+
+# ---------- REGIMES ----------
+# Every day each fund is put in one of 4 moods, using only data up to that day's close.
+#   CALM:      low volatility and a clear trend
+#   RANGING:   low volatility, no trend, price stuck in a band
+#   NERVOUS:   volatility rising fast, or high
+#   FREE_FALL: sharp drop from the 20-day high AND volatility in its top 10%
+regimes:
+  confirm_bars: 3              # a new mood must show 3 days in a row before the bot switches
+  free_fall_confirm_bars: 1    # except FREE FALL, which is believed after 1 day (safety first)
+  atr_days: 14                 # volatility = average daily range over this many days
+  atr_rank_window: 252         # "top 10%" is measured against the last year
+  free_fall_drop_pct: 7        # FREE FALL needs a drop of at least this % from the 20-day high
+  free_fall_vol_rank: 90       # ...and volatility in at least this percentile
+  nervous_vol_rank: 80         # NERVOUS: volatility in at least this percentile
+  nervous_vol_jump: 1.4        # ...or volatility up 40%+ versus 10 days ago
+  trend_strength: 0.5          # CALM needs trend slope of at least this (tuned by the exam)
+
+# ---------- PLAYBOOK (one strategy per mood, details in strategies/*.md) ----------
+calm:                          # trend following with a trailing stop
+  trail_atr: 3.0               # stop trails 3 x daily range below the highest close (tuned by the exam)
+  max_hold_days: 30
+ranging:                       # buy the bottom edge of the range, sell at the middle
+  band_width_sd: 2.0           # bottom edge = 20-day average minus this many standard deviations (tuned by the exam)
+  stop_atr: 1.5                # tight stop
+  max_hold_days: 7
+nervous:                       # half size, wider stop, fewer entries
+  size_factor: 0.5
+  band_width_sd: 2.5
+  stop_atr: 4.0
+  max_hold_days: 10
+free_fall:                     # opens nothing new, only manages exits
+  tighten_stop_atr: 2.0        # stops on open trades move up to 2 x daily range below the close
+
+# ---------- 4. HOW LONG A TRADE IS HELD ----------
+# Set per mood above (max_hold_days). Roughly a few days to about a month.
+
+# ---------- 5. WHAT IT NEVER TRADES ----------
+# Anything not on the watchlist. The watchlist has no leveraged or inverse funds,
+# single stocks, penny stocks, options, futures or crypto, and the bot refuses
+# any symbol not listed above.
+
+# ---------- THE EXAM ----------
+exam:
+  data_start: "2012-01-01"     # first year is warm-up for the indicators
+  train_years: 3               # tune on 3 years...
+  test_years: 1                # ...test on the next unseen year, slide forward, repeat
+  first_test_year: 2016        # test years run 2016 to today (includes 2020 and 2022)
+  min_test_days: 60            # a partial current year only counts with at least this many days
+  pass_rule: beat buy-and-hold on BOTH Sharpe and max drawdown in more than half the test years
+  # Settings the exam is allowed to tune (it picks the best on the 3 training years only):
+  tuning:
+    trend_strength: [0.3, 0.6]
+    trail_atr: [2.5, 3.5]
+    band_width_sd: [1.5, 2.0]
+
+# ---------- SCHEDULE (your time, Whitehorse) ----------
+timezone: America/Whitehorse
+daily_run: "15:00"             # after both markets close
+night_shift: "02:00"           # review + up to 3 ideas; nothing changes unless you reply "apply 1" or "skip"
+morning_report: "08:00"
+
+# ---------- ALERTS ----------
+# Telegram. The bot token and chat id live ONLY in a private file on the server,
+# never in this file, the code or a chat.
+alerts: telegram

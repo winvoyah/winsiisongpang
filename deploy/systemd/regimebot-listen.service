@@ -1,0 +1,15 @@
+[Unit]
+Description=Regime bot: listens for your Telegram replies
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=regimebot
+WorkingDirectory=/opt/regime-bot
+EnvironmentFile=/etc/regimebot.env
+ExecStart=/opt/regime-bot/.venv/bin/regimebot listen
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

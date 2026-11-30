@@ -1,0 +1,12 @@
+[Unit]
+Description=Regime bot: Daily paper-trading run
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=regimebot
+WorkingDirectory=/opt/regime-bot
+EnvironmentFile=/etc/regimebot.env
+ExecStart=/opt/regime-bot/.venv/bin/regimebot run
+TimeoutStartSec=30min
