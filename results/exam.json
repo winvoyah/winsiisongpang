@@ -266,8 +266,8 @@
         "days": 235
       },
       "buy_and_hold": {
-        "return_pct": 20.24,
-        "sharpe": 1.58,
+        "return_pct": 19.89,
+        "sharpe": 1.56,
         "max_drawdown_pct": 10.36,
         "days": 235
       },
@@ -285,7 +285,7 @@
   },
   "data_start": "2012-01-03",
   "data_end": "2026-11-30",
-  "run_date": "2026-11-30",
+  "run_date": "2026-12-01",
   "config_fingerprint": "ba87247632ae680a",
   "costs": {
     "commission_per_order": 1.0,
