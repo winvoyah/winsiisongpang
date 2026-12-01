@@ -34,7 +34,8 @@ def data_ages(frames: dict[str, pd.DataFrame], cal: pd.DatetimeIndex) -> pd.Data
     for s, df in frames.items():
         has = cal.isin(df.index)
         last = pd.Series(np.where(has, pos, np.nan), index=cal).ffill()
-        ages[s] = (pos - last).fillna(10**6).astype(int)
+        # Before a fund's first ever bar it is not listed yet, so it is not "stale".
+        ages[s] = (pos - last).fillna(0).astype(int)
     return pd.DataFrame(ages, index=cal)
 
 

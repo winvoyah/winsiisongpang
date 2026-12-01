@@ -25,10 +25,13 @@ def stop_distance(row, cfg) -> float:
 
 
 def new_stop(row, pos, cfg) -> float:
+    if not cfg["calm"].get("trailing", True):
+        return pos["stop"]  # fixed stop: set at entry, never moved
     return max(pos["stop"], pos["high_close"] - cfg["calm"]["trail_atr"] * row["atr"])
 
 
 def wants_exit(row, pos, cfg) -> str | None:
-    if row["close"] < row["sma200"]:
-        return "closed below its 200-day average"
+    buf = cfg.get("exits", {}).get("sma200_buffer_pct", 0) / 100
+    if row["close"] < row["sma200"] * (1 - buf):
+        return "closed below its 200-day average" + (f" by more than {buf:.0%}" if buf else "")
     return None

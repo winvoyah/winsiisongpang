@@ -30,8 +30,12 @@ def validate(cfg: dict) -> None:
     b = cfg["brake"]
     if not (0 < b["max_drawdown_pct"] <= 15):
         raise ValueError("max_drawdown_pct must be between 0 and 15")
-    if cfg["max_open_positions"] < 1:
-        raise ValueError("max_open_positions must be at least 1")
+    if not (1 <= cfg["max_open_positions"] <= 6):
+        raise ValueError("max_open_positions must be between 1 and 6")
+    if not (0 < cfg["risk_per_trade_pct"] <= 2):
+        raise ValueError("risk_per_trade_pct must be between 0 and 2")
+    if not (0 < cfg["max_position_pct"] <= 34):
+        raise ValueError("max_position_pct must be between 0 and 34")
 
 
 def with_params(cfg: dict, params: dict) -> dict:

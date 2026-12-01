@@ -64,12 +64,12 @@ class Runner:
         return {k: best[k] for k in self.cfg["exam"]["tuning"]}, scores
 
 
-def run_exam(frames, fx, cfg, today: date | None = None) -> dict:
+def run_exam(frames, fx, cfg, today: date | None = None, last_test_year: int | None = None) -> dict:
     ex = cfg["exam"]
     cap = cfg["starting_capital_cad"]
     r = Runner(frames, fx, cfg)
     data_end = min(df.index.max() for df in frames.values())
-    last_year = data_end.year
+    last_year = last_test_year or data_end.year
     rows, all_trades, curves = [], [], []
     for y in range(ex["first_test_year"], last_year + 1):
         tr_start = pd.Timestamp(f"{y - ex['train_years']}-01-01")
