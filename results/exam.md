@@ -2,7 +2,7 @@
 
 The bot beat buy-and-hold on BOTH Sharpe and max drawdown in **0 of 11** test years. It needs more than half to pass.
 
-Real daily prices from Yahoo Finance, 2012-01-03 to 2026-11-30. Exam run on 2026-12-01. Costs included: $1.00 per order and 0.1% slippage per fill (both estimates). Buy-and-hold = equal amounts of all 6 funds bought on the first day of each test year, in CAD.
+Real daily prices from Yahoo Finance, 2012-01-03 to 2026-12-01. Exam run on 2026-12-02. Costs included: $1.00 per order and 0.1% slippage per fill (both estimates). Buy-and-hold = equal amounts of all 6 funds bought on the first day of each test year, in CAD.
 
 | Test year | Bot return | B&H return | Bot Sharpe | B&H Sharpe | Bot max drop | B&H max drop | Trades | Brakes | Beat both? |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
@@ -16,7 +16,7 @@ Real daily prices from Yahoo Finance, 2012-01-03 to 2026-11-30. Exam run on 2026
 | 2023 | +5.2% | +18.2% | 0.79 | 1.31 | 4.8% | 7.3% | 25 | 0 | no |
 | 2024 | +15.4% | +25.6% | 1.76 | 1.97 | 4.1% | 6.9% | 29 | 0 | no |
 | 2025 | -2.3% | +19.6% | -0.46 | 1.13 | 8.2% | 18.1% | 20 | 0 | no |
-| 2026 (to 2026-11-30) | -0.1% | +19.9% | 0.01 | 1.56 | 5.3% | 10.4% | 26 | 0 | no |
+| 2026 | -0.1% | +20.8% | 0.01 | 1.61 | 5.3% | 10.4% | 26 | 0 | no |
 
 Settings the exam chose for each year (tuned only on the 3 years before it):
 
@@ -30,7 +30,7 @@ Settings the exam chose for each year (tuned only on the 3 years before it):
 - 2023: trend_strength = 0.3, trail_atr = 3.0
 - 2024: trend_strength = 0.3, trail_atr = 3.0
 - 2025: trend_strength = 0.3, trail_atr = 3.0
-- 2026 (to 2026-11-30): trend_strength = 0.3, trail_atr = 3.0
+- 2026: trend_strength = 0.3, trail_atr = 3.0
 
 Settings for live paper trading (tuned on the latest 3 years): trend_strength = 0.3, trail_atr = 3.0
 
