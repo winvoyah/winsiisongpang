@@ -1,0 +1,3269 @@
+{
+  "rows": [
+    {
+      "design": "A",
+      "eligible": true,
+      "exam": {
+        "passed": 3,
+        "total": 11,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2016",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 8.97,
+              "sharpe": 0.91,
+              "max_drawdown_pct": 6.61,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 21.22,
+              "sharpe": 1.35,
+              "max_drawdown_pct": 10.57,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 51,
+            "winning_trades": 34,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2017",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 8.34,
+              "sharpe": 1.01,
+              "max_drawdown_pct": 7.53,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 8.56,
+              "sharpe": 0.94,
+              "max_drawdown_pct": 7.47,
+              "days": 256
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 59,
+            "winning_trades": 35,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2018",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -4.31,
+              "sharpe": -0.5,
+              "max_drawdown_pct": 8.93,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.21,
+              "sharpe": -0.36,
+              "max_drawdown_pct": 20.29,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 87,
+            "winning_trades": 42,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2019",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 9.62,
+              "sharpe": 1.29,
+              "max_drawdown_pct": 6.88,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 22.57,
+              "sharpe": 1.77,
+              "max_drawdown_pct": 9.33,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 55,
+            "winning_trades": 36,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2020",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 7.8,
+              "sharpe": 0.74,
+              "max_drawdown_pct": 8.09,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 8.25,
+              "sharpe": 0.4,
+              "max_drawdown_pct": 36.75,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 53,
+            "winning_trades": 32,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2021",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 26.62,
+              "sharpe": 2.25,
+              "max_drawdown_pct": 4.6,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 36.04,
+              "sharpe": 2.14,
+              "max_drawdown_pct": 5.59,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 57,
+            "winning_trades": 49,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2022",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -15.53,
+              "sharpe": -2.53,
+              "max_drawdown_pct": 15.53,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -4.35,
+              "sharpe": -0.1,
+              "max_drawdown_pct": 15.17,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 55,
+            "winning_trades": 8,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2023",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 11.24,
+              "sharpe": 1.04,
+              "max_drawdown_pct": 7.08,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 18.17,
+              "sharpe": 1.31,
+              "max_drawdown_pct": 7.31,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 58,
+            "winning_trades": 34,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2024",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 17.04,
+              "sharpe": 1.78,
+              "max_drawdown_pct": 5.73,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 25.62,
+              "sharpe": 1.97,
+              "max_drawdown_pct": 6.89,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 74,
+            "winning_trades": 56,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2025",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 9.71,
+              "sharpe": 1.37,
+              "max_drawdown_pct": 9.0,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 19.63,
+              "sharpe": 1.13,
+              "max_drawdown_pct": 18.14,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 51,
+            "winning_trades": 26,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2026",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 8.54,
+              "sharpe": 1.08,
+              "max_drawdown_pct": 4.24,
+              "days": 236
+            },
+            "buy_and_hold": {
+              "return_pct": 20.76,
+              "sharpe": 1.61,
+              "max_drawdown_pct": 10.36,
+              "days": 236
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 60,
+            "winning_trades": 37,
+            "brake_events": 0
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 12.0
+        }
+      },
+      "holdout": {
+        "passed": 1,
+        "total": 9,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2003",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 10.71,
+              "sharpe": 1.38,
+              "max_drawdown_pct": 3.83,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 24.4,
+              "sharpe": 1.81,
+              "max_drawdown_pct": 7.02,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 23,
+            "winning_trades": 16,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2004",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 6.95,
+              "sharpe": 0.94,
+              "max_drawdown_pct": 5.84,
+              "days": 260
+            },
+            "buy_and_hold": {
+              "return_pct": 9.2,
+              "sharpe": 0.86,
+              "max_drawdown_pct": 7.66,
+              "days": 260
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 36,
+            "winning_trades": 22,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2005",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 4.42,
+              "sharpe": 0.64,
+              "max_drawdown_pct": 4.42,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 14.38,
+              "sharpe": 1.21,
+              "max_drawdown_pct": 7.19,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 46,
+            "winning_trades": 18,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2006",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 5.95,
+              "sharpe": 0.91,
+              "max_drawdown_pct": 7.17,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 10.42,
+              "sharpe": 0.92,
+              "max_drawdown_pct": 11.79,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 38,
+            "winning_trades": 16,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2007",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -5.66,
+              "sharpe": -0.53,
+              "max_drawdown_pct": 10.12,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -1.14,
+              "sharpe": -0.04,
+              "max_drawdown_pct": 9.04,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 60,
+            "winning_trades": 25,
+            "brake_events": 2
+          },
+          {
+            "test_period": "2008",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -4.64,
+              "sharpe": -0.88,
+              "max_drawdown_pct": 6.66,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -23.31,
+              "sharpe": -0.82,
+              "max_drawdown_pct": 36.06,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 31,
+            "winning_trades": 7,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2009",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 5.78,
+              "sharpe": 0.96,
+              "max_drawdown_pct": 4.36,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 21.08,
+              "sharpe": 1.06,
+              "max_drawdown_pct": 15.89,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 7,
+            "winning_trades": 5,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2010",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 4.94,
+              "sharpe": 0.69,
+              "max_drawdown_pct": 6.4,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 10.96,
+              "sharpe": 0.8,
+              "max_drawdown_pct": 10.97,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 47,
+            "winning_trades": 25,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2011",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -11.24,
+              "sharpe": -1.17,
+              "max_drawdown_pct": 15.09,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -3.29,
+              "sharpe": -0.04,
+              "max_drawdown_pct": 17.76,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 58,
+            "winning_trades": 18,
+            "brake_events": 1
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 8.0
+        }
+      },
+      "new_funds": {
+        "passed": 5,
+        "total": 22,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2005",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 7.89,
+              "sharpe": 0.91,
+              "max_drawdown_pct": 5.25,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 10.82,
+              "sharpe": 1.32,
+              "max_drawdown_pct": 4.48,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 66,
+            "winning_trades": 41,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2006",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 12.48,
+              "sharpe": 1.83,
+              "max_drawdown_pct": 6.5,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 20.95,
+              "sharpe": 1.72,
+              "max_drawdown_pct": 12.21,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 57,
+            "winning_trades": 33,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2007",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -5.09,
+              "sharpe": -0.57,
+              "max_drawdown_pct": 9.01,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 1.85,
+              "sharpe": 0.2,
+              "max_drawdown_pct": 10.0,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 61,
+            "winning_trades": 19,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2008",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -11.7,
+              "sharpe": -1.86,
+              "max_drawdown_pct": 12.68,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -27.76,
+              "sharpe": -0.81,
+              "max_drawdown_pct": 41.82,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 54,
+            "winning_trades": 8,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2009",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 13.28,
+              "sharpe": 1.19,
+              "max_drawdown_pct": 8.38,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 24.46,
+              "sharpe": 1.09,
+              "max_drawdown_pct": 20.21,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 22,
+            "winning_trades": 14,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2010",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 11.62,
+              "sharpe": 1.04,
+              "max_drawdown_pct": 7.66,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 14.3,
+              "sharpe": 1.03,
+              "max_drawdown_pct": 9.4,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 53,
+            "winning_trades": 24,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2011",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -11.1,
+              "sharpe": -1.2,
+              "max_drawdown_pct": 15.25,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.34,
+              "sharpe": -0.2,
+              "max_drawdown_pct": 16.29,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 45,
+            "winning_trades": 17,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2012",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 4.48,
+              "sharpe": 0.43,
+              "max_drawdown_pct": 10.69,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 7.3,
+              "sharpe": 0.61,
+              "max_drawdown_pct": 10.23,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 32,
+            "winning_trades": 19,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2013",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 12.69,
+              "sharpe": 1.3,
+              "max_drawdown_pct": 6.71,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 17.4,
+              "sharpe": 1.51,
+              "max_drawdown_pct": 6.43,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 58,
+            "winning_trades": 38,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2014",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 0.88,
+              "sharpe": 0.15,
+              "max_drawdown_pct": 9.42,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 10.5,
+              "sharpe": 0.98,
+              "max_drawdown_pct": 8.54,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 77,
+            "winning_trades": 47,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2015",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -4.2,
+              "sharpe": -0.42,
+              "max_drawdown_pct": 8.1,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 3.04,
+              "sharpe": 0.27,
+              "max_drawdown_pct": 11.96,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 61,
+            "winning_trades": 32,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2016",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 6.3,
+              "sharpe": 0.78,
+              "max_drawdown_pct": 4.02,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 19.84,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 6.5,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 60,
+            "winning_trades": 42,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2017",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 9.32,
+              "sharpe": 1.27,
+              "max_drawdown_pct": 5.58,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 11.39,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.46,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 52,
+            "winning_trades": 38,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2018",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -9.97,
+              "sharpe": -1.47,
+              "max_drawdown_pct": 12.35,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.19,
+              "sharpe": -0.46,
+              "max_drawdown_pct": 14.01,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 82,
+            "winning_trades": 30,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2019",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 14.93,
+              "sharpe": 2.17,
+              "max_drawdown_pct": 3.83,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 22.46,
+              "sharpe": 2.34,
+              "max_drawdown_pct": 5.19,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 47,
+            "winning_trades": 40,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2020",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 3.77,
+              "sharpe": 0.49,
+              "max_drawdown_pct": 6.82,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 7.86,
+              "sharpe": 0.39,
+              "max_drawdown_pct": 32.64,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 53,
+            "winning_trades": 31,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2021",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 14.93,
+              "sharpe": 1.38,
+              "max_drawdown_pct": 4.57,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 18.33,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.6,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 60,
+            "winning_trades": 50,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2022",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -15.17,
+              "sharpe": -2.59,
+              "max_drawdown_pct": 15.17,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -5.68,
+              "sharpe": -0.21,
+              "max_drawdown_pct": 17.26,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 57,
+            "winning_trades": 6,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2023",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 5.41,
+              "sharpe": 0.55,
+              "max_drawdown_pct": 8.65,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 9.63,
+              "sharpe": 0.82,
+              "max_drawdown_pct": 8.71,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 53,
+            "winning_trades": 30,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2024",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 12.64,
+              "sharpe": 1.3,
+              "max_drawdown_pct": 5.39,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 22.22,
+              "sharpe": 1.77,
+              "max_drawdown_pct": 6.79,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 86,
+            "winning_trades": 63,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2025",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 15.39,
+              "sharpe": 1.87,
+              "max_drawdown_pct": 6.69,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 32.06,
+              "sharpe": 1.83,
+              "max_drawdown_pct": 12.91,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 45,
+            "winning_trades": 31,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2026",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 1.4,
+              "sharpe": 0.22,
+              "max_drawdown_pct": 3.66,
+              "days": 236
+            },
+            "buy_and_hold": {
+              "return_pct": 10.41,
+              "sharpe": 0.69,
+              "max_drawdown_pct": 12.06,
+              "days": 236
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 56,
+            "winning_trades": 26,
+            "brake_events": 0
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 12.0
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "design": "B",
+      "eligible": true,
+      "exam": {
+        "passed": 3,
+        "total": 11,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2016",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 10.01,
+              "sharpe": 1.07,
+              "max_drawdown_pct": 5.16,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 21.22,
+              "sharpe": 1.35,
+              "max_drawdown_pct": 10.57,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 49,
+            "winning_trades": 32,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2017",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 7.67,
+              "sharpe": 0.93,
+              "max_drawdown_pct": 7.5,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 8.56,
+              "sharpe": 0.94,
+              "max_drawdown_pct": 7.47,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 64,
+            "winning_trades": 36,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2018",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -4.15,
+              "sharpe": -0.53,
+              "max_drawdown_pct": 8.0,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.21,
+              "sharpe": -0.36,
+              "max_drawdown_pct": 20.29,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 89,
+            "winning_trades": 40,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2019",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 9.48,
+              "sharpe": 1.22,
+              "max_drawdown_pct": 7.11,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 22.57,
+              "sharpe": 1.77,
+              "max_drawdown_pct": 9.33,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 76,
+            "winning_trades": 50,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2020",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 6.14,
+              "sharpe": 0.68,
+              "max_drawdown_pct": 7.96,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 8.25,
+              "sharpe": 0.4,
+              "max_drawdown_pct": 36.75,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 50,
+            "winning_trades": 27,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2021",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 26.48,
+              "sharpe": 2.24,
+              "max_drawdown_pct": 4.6,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 36.04,
+              "sharpe": 2.14,
+              "max_drawdown_pct": 5.59,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 57,
+            "winning_trades": 49,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2022",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -15.12,
+              "sharpe": -2.25,
+              "max_drawdown_pct": 15.14,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -4.35,
+              "sharpe": -0.1,
+              "max_drawdown_pct": 15.17,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 74,
+            "winning_trades": 16,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2023",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 5.3,
+              "sharpe": 0.58,
+              "max_drawdown_pct": 6.57,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 18.17,
+              "sharpe": 1.31,
+              "max_drawdown_pct": 7.31,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 62,
+            "winning_trades": 29,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2024",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 13.59,
+              "sharpe": 1.68,
+              "max_drawdown_pct": 4.42,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 25.62,
+              "sharpe": 1.97,
+              "max_drawdown_pct": 6.89,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 62,
+            "winning_trades": 42,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2025",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 9.52,
+              "sharpe": 1.43,
+              "max_drawdown_pct": 7.56,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 19.63,
+              "sharpe": 1.13,
+              "max_drawdown_pct": 18.14,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 55,
+            "winning_trades": 28,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2026",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 6.39,
+              "sharpe": 1.09,
+              "max_drawdown_pct": 2.97,
+              "days": 236
+            },
+            "buy_and_hold": {
+              "return_pct": 20.76,
+              "sharpe": 1.61,
+              "max_drawdown_pct": 10.36,
+              "days": 236
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 55,
+            "winning_trades": 34,
+            "brake_events": 0
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 12.0
+        }
+      },
+      "holdout": {
+        "passed": 1,
+        "total": 9,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2003",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 14.92,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.7,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 24.4,
+              "sharpe": 1.81,
+              "max_drawdown_pct": 7.02,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 33,
+            "winning_trades": 18,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2004",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 8.55,
+              "sharpe": 0.86,
+              "max_drawdown_pct": 7.45,
+              "days": 260
+            },
+            "buy_and_hold": {
+              "return_pct": 9.2,
+              "sharpe": 0.86,
+              "max_drawdown_pct": 7.66,
+              "days": 260
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 54,
+            "winning_trades": 31,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2005",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 3.12,
+              "sharpe": 0.46,
+              "max_drawdown_pct": 4.76,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 14.38,
+              "sharpe": 1.21,
+              "max_drawdown_pct": 7.19,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 53,
+            "winning_trades": 19,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2006",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 6.52,
+              "sharpe": 0.74,
+              "max_drawdown_pct": 10.45,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 10.42,
+              "sharpe": 0.92,
+              "max_drawdown_pct": 11.79,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 51,
+            "winning_trades": 17,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2007",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -6.43,
+              "sharpe": -0.62,
+              "max_drawdown_pct": 10.29,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -1.14,
+              "sharpe": -0.04,
+              "max_drawdown_pct": 9.04,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 65,
+            "winning_trades": 25,
+            "brake_events": 2
+          },
+          {
+            "test_period": "2008",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -4.38,
+              "sharpe": -1.15,
+              "max_drawdown_pct": 4.86,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -23.31,
+              "sharpe": -0.82,
+              "max_drawdown_pct": 36.06,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 35,
+            "winning_trades": 7,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2009",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 6.22,
+              "sharpe": 1.22,
+              "max_drawdown_pct": 2.23,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 21.08,
+              "sharpe": 1.06,
+              "max_drawdown_pct": 15.89,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 6,
+            "winning_trades": 5,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2010",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 2.61,
+              "sharpe": 0.41,
+              "max_drawdown_pct": 7.21,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 10.96,
+              "sharpe": 0.8,
+              "max_drawdown_pct": 10.97,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 59,
+            "winning_trades": 24,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2011",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -11.43,
+              "sharpe": -1.2,
+              "max_drawdown_pct": 15.24,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -3.29,
+              "sharpe": -0.04,
+              "max_drawdown_pct": 17.76,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 72,
+            "winning_trades": 20,
+            "brake_events": 1
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 8.0
+        }
+      },
+      "new_funds": {
+        "passed": 3,
+        "total": 22,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2005",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 7.25,
+              "sharpe": 0.96,
+              "max_drawdown_pct": 4.82,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 10.82,
+              "sharpe": 1.32,
+              "max_drawdown_pct": 4.48,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 46,
+            "winning_trades": 24,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2006",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 10.85,
+              "sharpe": 1.66,
+              "max_drawdown_pct": 6.84,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 20.95,
+              "sharpe": 1.72,
+              "max_drawdown_pct": 12.21,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 72,
+            "winning_trades": 38,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2007",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -5.47,
+              "sharpe": -0.63,
+              "max_drawdown_pct": 9.18,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 1.85,
+              "sharpe": 0.2,
+              "max_drawdown_pct": 10.0,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 67,
+            "winning_trades": 20,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2008",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -6.73,
+              "sharpe": -1.55,
+              "max_drawdown_pct": 6.98,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -27.76,
+              "sharpe": -0.81,
+              "max_drawdown_pct": 41.82,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 47,
+            "winning_trades": 8,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2009",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 12.76,
+              "sharpe": 1.36,
+              "max_drawdown_pct": 3.78,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 24.46,
+              "sharpe": 1.09,
+              "max_drawdown_pct": 20.21,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 23,
+            "winning_trades": 14,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2010",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 7.45,
+              "sharpe": 0.75,
+              "max_drawdown_pct": 7.44,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 14.3,
+              "sharpe": 1.03,
+              "max_drawdown_pct": 9.4,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 61,
+            "winning_trades": 22,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2011",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -11.72,
+              "sharpe": -1.32,
+              "max_drawdown_pct": 15.46,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.34,
+              "sharpe": -0.2,
+              "max_drawdown_pct": 16.29,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 59,
+            "winning_trades": 17,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2012",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 2.63,
+              "sharpe": 0.3,
+              "max_drawdown_pct": 9.91,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 7.3,
+              "sharpe": 0.61,
+              "max_drawdown_pct": 10.23,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 50,
+            "winning_trades": 24,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2013",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 16.14,
+              "sharpe": 1.67,
+              "max_drawdown_pct": 5.32,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 17.4,
+              "sharpe": 1.51,
+              "max_drawdown_pct": 6.43,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 60,
+            "winning_trades": 39,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2014",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 0.87,
+              "sharpe": 0.15,
+              "max_drawdown_pct": 7.28,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 10.5,
+              "sharpe": 0.98,
+              "max_drawdown_pct": 8.54,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 67,
+            "winning_trades": 40,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2015",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -5.72,
+              "sharpe": -0.73,
+              "max_drawdown_pct": 7.83,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 3.04,
+              "sharpe": 0.27,
+              "max_drawdown_pct": 11.96,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 71,
+            "winning_trades": 28,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2016",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 7.38,
+              "sharpe": 0.96,
+              "max_drawdown_pct": 4.2,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 19.84,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 6.5,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 60,
+            "winning_trades": 40,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2017",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 7.73,
+              "sharpe": 1.04,
+              "max_drawdown_pct": 6.62,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 11.39,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.46,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 61,
+            "winning_trades": 39,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2018",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -8.85,
+              "sharpe": -1.39,
+              "max_drawdown_pct": 11.11,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.19,
+              "sharpe": -0.46,
+              "max_drawdown_pct": 14.01,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 74,
+            "winning_trades": 24,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2019",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 12.67,
+              "sharpe": 1.76,
+              "max_drawdown_pct": 4.7,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 22.46,
+              "sharpe": 2.34,
+              "max_drawdown_pct": 5.19,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 76,
+            "winning_trades": 56,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2020",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 4.84,
+              "sharpe": 0.54,
+              "max_drawdown_pct": 7.45,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 7.86,
+              "sharpe": 0.39,
+              "max_drawdown_pct": 32.64,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 65,
+            "winning_trades": 41,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2021",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 12.88,
+              "sharpe": 1.22,
+              "max_drawdown_pct": 4.68,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 18.33,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.6,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 70,
+            "winning_trades": 53,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2022",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -13.52,
+              "sharpe": -1.84,
+              "max_drawdown_pct": 14.12,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -5.68,
+              "sharpe": -0.21,
+              "max_drawdown_pct": 17.26,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 82,
+            "winning_trades": 13,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2023",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 0.63,
+              "sharpe": 0.11,
+              "max_drawdown_pct": 9.42,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 9.63,
+              "sharpe": 0.82,
+              "max_drawdown_pct": 8.71,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 70,
+            "winning_trades": 32,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2024",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 12.44,
+              "sharpe": 1.28,
+              "max_drawdown_pct": 5.4,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 22.22,
+              "sharpe": 1.77,
+              "max_drawdown_pct": 6.79,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 85,
+            "winning_trades": 63,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2025",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 14.22,
+              "sharpe": 1.76,
+              "max_drawdown_pct": 6.63,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 32.06,
+              "sharpe": 1.83,
+              "max_drawdown_pct": 12.91,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 46,
+            "winning_trades": 28,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2026",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 2.46,
+              "sharpe": 0.3,
+              "max_drawdown_pct": 5.1,
+              "days": 236
+            },
+            "buy_and_hold": {
+              "return_pct": 10.41,
+              "sharpe": 0.69,
+              "max_drawdown_pct": 12.06,
+              "days": 236
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 76,
+            "winning_trades": 41,
+            "brake_events": 0
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 12.0
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "design": "C",
+      "eligible": false,
+      "exam": {
+        "passed": 3,
+        "total": 11,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2016",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 13.46,
+              "sharpe": 1.16,
+              "max_drawdown_pct": 8.64,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 21.22,
+              "sharpe": 1.35,
+              "max_drawdown_pct": 10.57,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 39,
+            "winning_trades": 20,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2017",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 8.92,
+              "sharpe": 1.09,
+              "max_drawdown_pct": 7.2,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 8.56,
+              "sharpe": 0.94,
+              "max_drawdown_pct": 7.47,
+              "days": 256
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 24,
+            "winning_trades": 15,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2018",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -8.49,
+              "sharpe": -0.71,
+              "max_drawdown_pct": 16.45,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.21,
+              "sharpe": -0.36,
+              "max_drawdown_pct": 20.29,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 70,
+            "winning_trades": 29,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2019",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 16.05,
+              "sharpe": 1.62,
+              "max_drawdown_pct": 8.24,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 22.57,
+              "sharpe": 1.77,
+              "max_drawdown_pct": 9.33,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 51,
+            "winning_trades": 39,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2020",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -0.25,
+              "sharpe": 0.03,
+              "max_drawdown_pct": 14.27,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 8.25,
+              "sharpe": 0.4,
+              "max_drawdown_pct": 36.75,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 47,
+            "winning_trades": 25,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2021",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 21.86,
+              "sharpe": 2.13,
+              "max_drawdown_pct": 4.34,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 36.04,
+              "sharpe": 2.14,
+              "max_drawdown_pct": 5.59,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 47,
+            "winning_trades": 44,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2022",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -9.53,
+              "sharpe": -1.12,
+              "max_drawdown_pct": 10.27,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -4.35,
+              "sharpe": -0.1,
+              "max_drawdown_pct": 15.17,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 45,
+            "winning_trades": 11,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2023",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 6.78,
+              "sharpe": 0.79,
+              "max_drawdown_pct": 6.61,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 18.17,
+              "sharpe": 1.31,
+              "max_drawdown_pct": 7.31,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 48,
+            "winning_trades": 28,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2024",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 22.38,
+              "sharpe": 2.16,
+              "max_drawdown_pct": 5.11,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 25.62,
+              "sharpe": 1.97,
+              "max_drawdown_pct": 6.89,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 44,
+            "winning_trades": 40,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2025",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 12.84,
+              "sharpe": 1.47,
+              "max_drawdown_pct": 11.18,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 19.63,
+              "sharpe": 1.13,
+              "max_drawdown_pct": 18.14,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 41,
+            "winning_trades": 22,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2026",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 11.68,
+              "sharpe": 1.23,
+              "max_drawdown_pct": 8.05,
+              "days": 236
+            },
+            "buy_and_hold": {
+              "return_pct": 20.76,
+              "sharpe": 1.61,
+              "max_drawdown_pct": 10.36,
+              "days": 236
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 38,
+            "winning_trades": 26,
+            "brake_events": 1
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 12.0
+        }
+      },
+      "holdout": {
+        "passed": 3,
+        "total": 9,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2003",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 16.67,
+              "sharpe": 1.46,
+              "max_drawdown_pct": 7.07,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 24.4,
+              "sharpe": 1.81,
+              "max_drawdown_pct": 7.02,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 26,
+            "winning_trades": 15,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2004",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 7.28,
+              "sharpe": 0.91,
+              "max_drawdown_pct": 5.81,
+              "days": 260
+            },
+            "buy_and_hold": {
+              "return_pct": 9.2,
+              "sharpe": 0.86,
+              "max_drawdown_pct": 7.66,
+              "days": 260
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 31,
+            "winning_trades": 20,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2005",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 9.09,
+              "sharpe": 0.83,
+              "max_drawdown_pct": 7.55,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 14.38,
+              "sharpe": 1.21,
+              "max_drawdown_pct": 7.19,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 40,
+            "winning_trades": 23,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2006",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 7.61,
+              "sharpe": 1.0,
+              "max_drawdown_pct": 8.05,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 10.42,
+              "sharpe": 0.92,
+              "max_drawdown_pct": 11.79,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 20,
+            "winning_trades": 13,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2007",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -4.45,
+              "sharpe": -0.49,
+              "max_drawdown_pct": 8.27,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -1.14,
+              "sharpe": -0.04,
+              "max_drawdown_pct": 9.04,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 43,
+            "winning_trades": 11,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2008",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -13.57,
+              "sharpe": -1.37,
+              "max_drawdown_pct": 16.05,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -23.31,
+              "sharpe": -0.82,
+              "max_drawdown_pct": 36.06,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 42,
+            "winning_trades": 13,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2009",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 10.71,
+              "sharpe": 1.1,
+              "max_drawdown_pct": 6.39,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 21.08,
+              "sharpe": 1.06,
+              "max_drawdown_pct": 15.89,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 10,
+            "winning_trades": 5,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2010",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 7.87,
+              "sharpe": 0.73,
+              "max_drawdown_pct": 8.51,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 10.96,
+              "sharpe": 0.8,
+              "max_drawdown_pct": 10.97,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 58,
+            "winning_trades": 37,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2011",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -6.57,
+              "sharpe": -0.59,
+              "max_drawdown_pct": 12.79,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -3.29,
+              "sharpe": -0.04,
+              "max_drawdown_pct": 17.76,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 55,
+            "winning_trades": 20,
+            "brake_events": 0
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 8.0
+        }
+      },
+      "new_funds": {
+        "passed": 3,
+        "total": 22,
+        "verdict": "FAIL",
+        "rows": [
+          {
+            "test_period": "2005",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 11.08,
+              "sharpe": 1.18,
+              "max_drawdown_pct": 5.49,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 10.82,
+              "sharpe": 1.32,
+              "max_drawdown_pct": 4.48,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 37,
+            "winning_trades": 20,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2006",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 11.81,
+              "sharpe": 1.5,
+              "max_drawdown_pct": 9.05,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 20.95,
+              "sharpe": 1.72,
+              "max_drawdown_pct": 12.21,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 59,
+            "winning_trades": 37,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2007",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -3.54,
+              "sharpe": -0.31,
+              "max_drawdown_pct": 10.03,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 1.85,
+              "sharpe": 0.2,
+              "max_drawdown_pct": 10.0,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 53,
+            "winning_trades": 17,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2008",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -14.78,
+              "sharpe": -1.33,
+              "max_drawdown_pct": 15.03,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": -27.76,
+              "sharpe": -0.81,
+              "max_drawdown_pct": 41.82,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 62,
+            "winning_trades": 15,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2009",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 14.25,
+              "sharpe": 1.24,
+              "max_drawdown_pct": 8.74,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 24.46,
+              "sharpe": 1.09,
+              "max_drawdown_pct": 20.21,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 18,
+            "winning_trades": 11,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2010",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 9.53,
+              "sharpe": 0.82,
+              "max_drawdown_pct": 8.77,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 14.3,
+              "sharpe": 1.03,
+              "max_drawdown_pct": 9.4,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 48,
+            "winning_trades": 23,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2011",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -10.13,
+              "sharpe": -0.7,
+              "max_drawdown_pct": 15.07,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.34,
+              "sharpe": -0.2,
+              "max_drawdown_pct": 16.29,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 52,
+            "winning_trades": 19,
+            "brake_events": 2
+          },
+          {
+            "test_period": "2012",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 5.71,
+              "sharpe": 0.53,
+              "max_drawdown_pct": 10.26,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 7.3,
+              "sharpe": 0.61,
+              "max_drawdown_pct": 10.23,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 30,
+            "winning_trades": 21,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2013",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 16.31,
+              "sharpe": 1.67,
+              "max_drawdown_pct": 5.43,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 17.4,
+              "sharpe": 1.51,
+              "max_drawdown_pct": 6.43,
+              "days": 257
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 39,
+            "winning_trades": 32,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2014",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 5.21,
+              "sharpe": 0.6,
+              "max_drawdown_pct": 7.86,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 10.5,
+              "sharpe": 0.98,
+              "max_drawdown_pct": 8.54,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 66,
+            "winning_trades": 48,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2015",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -0.94,
+              "sharpe": -0.0,
+              "max_drawdown_pct": 13.18,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 3.04,
+              "sharpe": 0.27,
+              "max_drawdown_pct": 11.96,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 52,
+            "winning_trades": 32,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2016",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 11.12,
+              "sharpe": 1.18,
+              "max_drawdown_pct": 4.28,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 19.84,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 6.5,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 45,
+            "winning_trades": 28,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2017",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 9.71,
+              "sharpe": 1.32,
+              "max_drawdown_pct": 5.66,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 11.39,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.46,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 37,
+            "winning_trades": 27,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2018",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": -11.15,
+              "sharpe": -1.27,
+              "max_drawdown_pct": 13.94,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -6.19,
+              "sharpe": -0.46,
+              "max_drawdown_pct": 14.01,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 71,
+            "winning_trades": 26,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2019",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 17.89,
+              "sharpe": 2.12,
+              "max_drawdown_pct": 4.96,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 22.46,
+              "sharpe": 2.34,
+              "max_drawdown_pct": 5.19,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 42,
+            "winning_trades": 37,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2020",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 3.48,
+              "sharpe": 0.32,
+              "max_drawdown_pct": 12.76,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 7.86,
+              "sharpe": 0.39,
+              "max_drawdown_pct": 32.64,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 54,
+            "winning_trades": 27,
+            "brake_events": 3
+          },
+          {
+            "test_period": "2021",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 16.42,
+              "sharpe": 1.47,
+              "max_drawdown_pct": 4.68,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 18.33,
+              "sharpe": 1.42,
+              "max_drawdown_pct": 5.6,
+              "days": 258
+            },
+            "beat_sharpe": true,
+            "beat_drawdown": true,
+            "passed": true,
+            "trades": 35,
+            "winning_trades": 27,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2022",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": -15.05,
+              "sharpe": -1.68,
+              "max_drawdown_pct": 15.07,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": -5.68,
+              "sharpe": -0.21,
+              "max_drawdown_pct": 17.26,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 50,
+            "winning_trades": 5,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2023",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 6.39,
+              "sharpe": 0.63,
+              "max_drawdown_pct": 8.96,
+              "days": 256
+            },
+            "buy_and_hold": {
+              "return_pct": 9.63,
+              "sharpe": 0.82,
+              "max_drawdown_pct": 8.71,
+              "days": 256
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": false,
+            "passed": false,
+            "trades": 41,
+            "winning_trades": 25,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2024",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 17.29,
+              "sharpe": 1.64,
+              "max_drawdown_pct": 6.12,
+              "days": 258
+            },
+            "buy_and_hold": {
+              "return_pct": 22.22,
+              "sharpe": 1.77,
+              "max_drawdown_pct": 6.79,
+              "days": 258
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 40,
+            "winning_trades": 31,
+            "brake_events": 0
+          },
+          {
+            "test_period": "2025",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 12.0
+            },
+            "bot": {
+              "return_pct": 18.01,
+              "sharpe": 1.8,
+              "max_drawdown_pct": 9.4,
+              "days": 257
+            },
+            "buy_and_hold": {
+              "return_pct": 32.06,
+              "sharpe": 1.83,
+              "max_drawdown_pct": 12.91,
+              "days": 257
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 40,
+            "winning_trades": 26,
+            "brake_events": 1
+          },
+          {
+            "test_period": "2026",
+            "tuned_settings": {
+              "trend_strength": 0.5,
+              "trail_atr": 8.0
+            },
+            "bot": {
+              "return_pct": 3.86,
+              "sharpe": 0.39,
+              "max_drawdown_pct": 8.83,
+              "days": 236
+            },
+            "buy_and_hold": {
+              "return_pct": 10.41,
+              "sharpe": 0.69,
+              "max_drawdown_pct": 12.06,
+              "days": 236
+            },
+            "beat_sharpe": false,
+            "beat_drawdown": true,
+            "passed": false,
+            "trades": 45,
+            "winning_trades": 27,
+            "brake_events": 0
+          }
+        ],
+        "live_params": {
+          "trend_strength": 0.5,
+          "trail_atr": 8.0
+        }
+      },
+      "passes_all": false
+    }
+  ],
+  "dropped": []
+}
