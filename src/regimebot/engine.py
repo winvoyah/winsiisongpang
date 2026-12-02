@@ -58,20 +58,25 @@ class Engine:
         val = sum(p["qty"] * s["last_close"][sym] * self._fxc(sym, fx) for sym, p in s["positions"].items())
         return s["cash"] + val
 
-    def _sell(self, date, sym: str, price: float, fx: float, reason: str):
+    def _sell(self, date, sym: str, price: float, fx: float, reason: str, qty: int | None = None):
         s, cfg = self.state, self.cfg
-        p = s["positions"].pop(sym)
+        p = s["positions"][sym]
+        q = p["qty"] if qty is None or qty >= p["qty"] else int(qty)
+        if q == p["qty"]:
+            s["positions"].pop(sym)
+        else:
+            p["qty"] -= q
         fxc = self._fxc(sym, fx)
-        proceeds = p["qty"] * price * fxc - cfg["commission_per_order"]
+        proceeds = q * price * fxc - cfg["commission_per_order"]
         s["cash"] += proceeds
-        cost = p["qty"] * p["entry_price"] * p["entry_fx"] + cfg["commission_per_order"]
+        cost = q * p["entry_price"] * p["entry_fx"] + cfg["commission_per_order"]
         pnl = proceeds - cost
         tr = {"symbol": sym, "strategy": p["strategy"], "regime_at_entry": p["regime"],
-              "entry_date": p["entry_date"], "exit_date": str(date)[:10], "qty": p["qty"],
+              "entry_date": p["entry_date"], "exit_date": str(date)[:10], "qty": q,
               "entry_price": round(p["entry_price"], 4), "exit_price": round(price, 4),
               "stop_at_exit": round(p["stop"], 4), "pnl_cad": round(pnl, 2), "reason": reason}
         self.trades.append(tr)
-        self._event(date, "SELL", f"SELL {p['qty']} {sym} at {price:.2f} ({reason}). P&L {pnl:+.2f} CAD")
+        self._event(date, "SELL", f"SELL {q} {sym} at {price:.2f} ({reason}). P&L {pnl:+.2f} CAD")
 
     # ---------- one trading day ----------
     def step(self, date, bars: dict, ind: dict, fx: float, data_age: dict[str, int]):
@@ -92,10 +97,10 @@ class Engine:
             op = bars[sym]["Open"]
             if o["side"] == "SELL":
                 if sym in s["positions"]:
-                    self._sell(date, sym, op * (1 - slip), fx, o["reason"])
+                    self._sell(date, sym, op * (1 - slip), fx, o["reason"], o.get("qty"))
                 continue
             # BUY
-            if sym in s["positions"]:
+            if sym in s["positions"] and not o.get("add"):
                 continue
             price = op * (1 + slip)
             fxc = self._fxc(sym, fx)
@@ -106,6 +111,14 @@ class Engine:
                 self._event(date, "SKIP", f"Not enough cash to buy {sym}")
                 continue
             s["cash"] -= qty * price * fxc + comm
+            if sym in s["positions"]:  # adding to an existing position (rebalancing)
+                p = s["positions"][sym]
+                tot = p["qty"] + qty
+                p["entry_price"] = (p["qty"] * p["entry_price"] + qty * price) / tot
+                p["entry_fx"] = (p["qty"] * p["entry_fx"] + qty * fxc) / tot
+                p["qty"] = tot
+                self._event(date, "BUY", f"ADD {qty} {sym} at {price:.2f} (rebalance). Now {tot}, stop {p['stop']:.2f}")
+                continue
             stop = price - o["stop_dist"]
             s["positions"][sym] = {"qty": qty, "entry_price": price, "entry_fx": fxc, "stop": stop,
                                    "high_close": price, "bars_held": 0, "strategy": o["strategy"],
@@ -131,7 +144,7 @@ class Engine:
             row = ind[sym]
             p["bars_held"] += 1
             p["high_close"] = max(p["high_close"], bars[sym]["Close"])
-            strat = BY_REGIME[_regime_key(p["regime"])]
+            strat = BY_REGIME["CALM" if cfg.get("playbook") == "allocate" else _regime_key(p["regime"])]
             if hasattr(strat, "new_stop") and _finite(row["atr"]):
                 p["stop"] = strat.new_stop(row, p, cfg)
         for sym, b in bars.items():
@@ -150,8 +163,11 @@ class Engine:
             self._brake(date, fails)
         elif not s["halted"] and s["pause_bars"] == 0:
             # 6. exits then entries
-            self._exits(date, ind)
-            self._entries(date, ind, eq, fx, data_age)
+            if cfg.get("playbook") == "allocate":
+                self._allocate(date, ind, eq, fx, data_age)
+            else:
+                self._exits(date, ind)
+                self._entries(date, ind, eq, fx, data_age)
         s["prev_equity"] = eq
         s["last_date"] = str(date)[:10]
         return eq
@@ -219,6 +235,63 @@ class Engine:
                 self._brake(date, fails)
                 return
             s["pending"].append(order)
+
+    def _allocate(self, date, ind, eq, fx, data_age):
+        """Round-3 playbook: hold every fund, sized by risk, with a regime dial. See OPTIMIZE2.md."""
+        s, cfg = self.state, self.cfg
+        al = cfg["allocate"]
+        month = str(date)[:7]
+        seen = s.setdefault("regimes_seen", {})
+        changed = any(ind[x]["regime"] != seen.get(x) for x in ind if x in cfg["watchlist"])
+        if s.get("rebal_month") == month and not changed:
+            return
+        k = cfg["calm"]["trail_atr"]
+        risk_frac = cfg["risk_per_trade_pct"] / 100
+        cap = cfg["max_position_pct"] / 100
+        weights, stops = {}, {}
+        for sym in cfg["watchlist"]:
+            row = ind.get(sym)
+            if row is None or row["regime"] not in BY_REGIME or not _finite(row["atr"]) or not _finite(row["sma200"]):
+                continue
+            mult = al["dial"][row["regime"]] if al.get("use_dial", True) else 1.0
+            if al.get("half_below_sma200") and row["close"] < row["sma200"]:
+                mult *= 0.5
+            stop_dist = k * row["atr"]
+            w = min(cap, risk_frac / (stop_dist / row["close"])) * mult
+            weights[sym], stops[sym] = w, stop_dist
+        tot = sum(weights.values())
+        if tot > al["max_invested"]:
+            weights = {x: w * al["max_invested"] / tot for x, w in weights.items()}
+        sells, buys = [], []
+        for sym in cfg["watchlist"]:
+            cur = s["positions"].get(sym, {}).get("qty", 0)
+            if sym not in weights:
+                continue  # no fresh data or still warming up: leave it alone
+            row = ind[sym]
+            fxc = self._fxc(sym, fx)
+            target = int(weights[sym] * eq // (row["close"] * fxc))
+            delta = target - cur
+            value = abs(delta) * row["close"] * fxc
+            if target == 0 and cur > 0:
+                sells.append({"symbol": sym, "side": "SELL", "reason": f"regime dial: {row['regime']}"})
+            elif value < al["min_trade_pct"] / 100 * eq or delta == 0:
+                continue
+            elif delta < 0:
+                sells.append({"symbol": sym, "side": "SELL", "qty": -delta, "reason": "rebalance"})
+            else:
+                buys.append({"symbol": sym, "side": "BUY", "qty": delta, "stop_dist": stops[sym],
+                             "strategy": "risk-balanced", "regime": row["regime"], "add": cur > 0})
+        s["pending"] = [o for o in s["pending"] if o["symbol"] not in weights] + sells
+        for o in buys:
+            n_open = len(s["positions"]) + sum(1 for x in s["pending"] if x["side"] == "BUY" and not x.get("add"))
+            fails = risk.order_checks(o, s, eq, cfg, data_age, n_open - (1 if o["add"] else 0))
+            if fails:
+                self._brake(date, fails)
+                return
+            s["pending"].append(o)
+        s["rebal_month"] = month
+        for x in weights:
+            seen[x] = ind[x]["regime"]
 
     def restart(self, date=None):
         """Manual restart after the 15% brake. Only called by `regimebot restart` typed on the server."""
